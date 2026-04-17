@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Optimasi SEO Konklusif -->
+  <title>Nihongo Library | Arsip Materi Bahasa Jepang Lengkap</title>
+  <meta name="description" content="Pusat arsip materi pembelajaran Bahasa Jepang gratis. Akses ribuan file JLPT (N5-N1), JFT-Basic, dan SSW Tokutei Ginou terlengkap dari Japanese Language Community.">
+  <meta name="keywords" content="Nihongo, Bahasa Jepang, JLPT, N5, N4, N3, N2, N1, JFT-Basic, SSW, Tokutei Ginou, Materi Bahasa Jepang, Belajar Bahasa Jepang, PDF, Audio Choukai, Kotoba, Bunpou">
+  <meta name="author" content="Japanese Language Community Team">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Meta Sosial -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nihongolibrary.vercel.app/">
+  <meta property="og:title" content="Nihongo Library | Arsip Materi Bahasa Jepang Lengkap">
+  <meta property="og:description" content="Akses gratis ribuan file modul, kotoba, choukai, dan latihan soal untuk JLPT, JFT, dan SSW tanpa syarat.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1528164344705-47542853e505?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:image:alt" content="Nihongo Library Dashboard">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nihongo Library | Arsip Materi Bahasa Jepang Lengkap">
+  <meta name="twitter:description" content="Akses gratis ribuan file modul, kotoba, choukai, dan latihan soal untuk JLPT, JFT, dan SSW.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1528164344705-47542853e505?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Setup Dinamis PWA & Ikon Vektor (Blob Injection) -->
+  <script>
+    // Menyusun vektor ikon identik dengan aset splash screen namun dengan background putih murni beserta elemen mengambang
+    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="#ffffff"/><text x="80" y="120" font-family="sans-serif" font-weight="bold" font-size="32" fill="#60a5fa">あ</text><text x="400" y="150" font-family="sans-serif" font-weight="bold" font-size="28" fill="#818cf8">ア</text><text x="100" y="380" font-family="sans-serif" font-weight="bold" font-size="36" fill="#fbbf24">日</text><text x="420" y="350" font-family="sans-serif" font-weight="bold" font-size="30" fill="#f87171">学</text><text x="250" y="80" font-family="sans-serif" font-weight="bold" font-size="24" fill="#34d399">語</text><text x="60" y="250" font-family="sans-serif" font-weight="bold" font-size="26" fill="#f472b6">本</text><text x="450" y="260" font-family="sans-serif" font-weight="bold" font-size="34" fill="#22d3ee">文</text><circle cx="150" cy="100" r="6" fill="#fcd34d"/><circle cx="380" cy="90" r="4" fill="#fcd34d"/><circle cx="120" cy="400" r="5" fill="#fcd34d"/><circle cx="350" cy="420" r="7" fill="#fcd34d"/><g transform="translate(140, 110) scale(1.3)"><ellipse cx="90" cy="180" rx="70" ry="10" fill="rgba(49, 46, 129, 0.1)"/><path d="M40,20 L120,10 L150,150 L60,170 Z" fill="#4f46e5"/><path d="M45,25 L115,15 L140,145 L65,160 Z" fill="#fef3c7"/><path d="M50,30 L110,20 L135,140 L70,155 Z" fill="#fde68a"/><path d="M55,35 L125,25 L155,165 L75,180 Z" fill="#3b82f6"/><path d="M65,45 L115,35 L140,150 L85,165 Z" fill="none" stroke="rgba(147, 197, 253, 0.3)" stroke-width="2"/><text x="105" y="115" font-family="sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" transform="rotate(-5 105 115)">日本語</text></g></svg>`;
+    
+    // Perbaikan: Menggunakan encodeURIComponent untuk menangani karakter Unicode (huruf Jepang) sebelum btoa
+    const encodedIcon = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+
+    // Injeksi Favicon Realtime
+    const linkIcon = document.createElement('link');
+    linkIcon.rel = 'icon';
+    linkIcon.href = encodedIcon;
+    document.head.appendChild(linkIcon);
+
+    // Injeksi Apple Touch Icon
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = encodedIcon;
+    document.head.appendChild(appleIcon);
+
+    // Definisi Manifest PWA
+    const manifestParams = {
+      name: "Nihongo Library",
+      short_name: "Nihongo",
+      description: "Pusat arsip materi pembelajaran Bahasa Jepang",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#ffffff",
+      theme_color: "#0a0a0a",
+      icons: [{
+        src: encodedIcon,
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      }]
+    };
+
+    // Konversi Manifest menjadi Obyek File Virtual
+    const manifestBlob = new Blob([JSON.stringify(manifestParams)], { type: 'application/json' });
+    const linkManifest = document.createElement('link');
+    linkManifest.rel = 'manifest';
+    linkManifest.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(linkManifest);
+
+    // Registrasi Service Worker Virtual untuk memicu prompt instalasi
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        const swLogic = `self.addEventListener('fetch', () => {});`; // Minimal syarat Chrome
+        const swBlob = new Blob([swLogic], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      });
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            japanese: ['Noto Sans JP', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { transition: background-color 0.3s, color 0.3s; }
+    @keyframes buttonPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); }
+      50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(255,255,255,0.2); }
+    }
+    @keyframes splashLogo {
+      0% { transform: scale(0.6); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shimmerText {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    
+    /* Hero Animation Keyframes */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.05); }
+    }
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatChar {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(10px, -15px) rotate(5deg); }
+      66% { transform: translate(-10px, 10px) rotate(-5deg); }
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes breatheAnim {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-8px); opacity: 1; }
+    }
+
+    .animate-splash-logo { animation: splashLogo 1.2s cubic-bezier(0.25, 1.5, 0.5, 1) forwards; }
+    .animate-btn-pulse { animation: buttonPulse 2s infinite ease-in-out; }
+    .animate-shimmer {
+      background: linear-gradient(to right, #737373 20%, #ffffff 40%, #ffffff 60%, #737373 80%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmerText 5s linear infinite;
+    }
+    
+    .animate-float-gentle { animation: floatGentle var(--dur, 8s) ease-in-out infinite; }
+    .animate-sparkle { animation: sparkleAnim 3s ease-in-out infinite; }
+    .animate-float-char { animation: floatChar var(--dur, 6s) ease-in-out infinite; }
+    .animate-float-icon { animation: floatIcon 4s ease-in-out infinite; }
+    .animate-breathe { animation: breatheAnim 4s ease-in-out infinite; }
+    .animate-float-bubble { animation: floatBubble 5s ease-in-out infinite; }
+
+    /* Dropdown/Modal Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    
+    /* Custom Scrollbar for Comments */
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(150, 150, 150, 0.3); border-radius: 10px; }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 dark:bg-[#0a0a0a] dark:text-[#f5f5f5] selection:bg-neutral-300 dark:selection:bg-neutral-800 transition-colors duration-300">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // SVG Icons
+    const IconBase = ({ className, children, style, fill = "none" }) => (
+      <svg className={className} style={style} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
+    );
+    const ArrowLeft = (p) => <IconBase {...p}><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></IconBase>;
+    const Search = (p) => <IconBase {...p}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></IconBase>;
+    const Menu = (p) => <IconBase {...p}><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></IconBase>;
+    const X = (p) => <IconBase {...p}><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></IconBase>;
+    const Home = (p) => <IconBase {...p}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></IconBase>;
+    const Folder = (p) => <IconBase {...p}><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></IconBase>;
+    const FileText = (p) => <IconBase {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></IconBase>;
+    const ExternalLink = (p) => <IconBase {...p}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></IconBase>;
+    const BookOpen = (p) => <IconBase {...p}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></IconBase>;
+    const Database = (p) => <IconBase {...p}><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></IconBase>;
+    const Headphones = (p) => <IconBase {...p}><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></IconBase>;
+    const QrCode = (p) => <IconBase {...p}><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M9 3h2v2H9zM19 11h2v2h-2zM9 19h2v2H9zM3 11h2v2H3zM11 7h2v2h-2zM15 11h2v2h-2zM11 15h2v2h-2z"></path></IconBase>;
+    const ChevronDown = (p) => <IconBase {...p}><polyline points="6 9 12 15 18 9"></polyline></IconBase>;
+    const Sun = (p) => <IconBase {...p}><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></IconBase>;
+    const MoonIcon = (p) => <IconBase {...p}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></IconBase>;
+    const MessageCircle = (p) => <IconBase {...p}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></IconBase>;
+    const Send = (p) => <IconBase {...p}><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></IconBase>;
+    const ReplyIcon = (p) => <IconBase {...p}><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></IconBase>;
+    
+    // Type Icons
+    const FilePdf = (p) => <IconBase {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M10 18V12l-2 2"></path><path d="M14 18v-6a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2"></path></IconBase>;
+    const FileDoc = (p) => <IconBase {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></IconBase>;
+    const FileExcel = (p) => <IconBase {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8"></path><path d="M8 17h8"></path><path d="M12 13v4"></path></IconBase>;
+    const FileVideo = (p) => <IconBase {...p}><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></IconBase>;
+    const FileImage = (p) => <IconBase {...p}><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></IconBase>;
+
+    // Hero Animation V1 Config
+    const floatingElements = [
+      { char: "あ", color: "text-blue-400", delay: "0s", duration: "6s", x: "-140px", y: "-90px" },
+      { char: "ア", color: "text-indigo-400", delay: "0.5s", duration: "7s", x: "150px", y: "-70px" },
+      { char: "日", color: "text-amber-400", delay: "1s", duration: "5.5s", x: "-120px", y: "65px" },
+      { char: "学", color: "text-coral-400", delay: "1.5s", duration: "6.5s", x: "130px", y: "60px" },
+      { char: "語", color: "text-emerald-400", delay: "2s", duration: "5s", x: "0px", y: "-110px" },
+      { char: "本", color: "text-pink-400", delay: "2.5s", duration: "7.5s", x: "-160px", y: "40px" },
+      { char: "文", color: "text-cyan-400", delay: "3s", duration: "6s", x: "160px", y: "-30px" },
+      { char: "勉", color: "text-rose-400", delay: "1.2s", duration: "6.8s", x: "90px", y: "-95px" },
+    ];
+
+    const sparkles = [
+      { delay: "0s", x: "-80px", y: "-90px", size: "w-2 h-2" },
+      { delay: "1s", x: "90px", y: "-70px", size: "w-1.5 h-1.5" },
+      { delay: "2s", x: "-110px", y: "60px", size: "w-2 h-2" },
+      { delay: "0.5s", x: "120px", y: "40px", size: "w-1.5 h-1.5" },
+      { delay: "1.5s", x: "30px", y: "-110px", size: "w-2 h-2" },
+      { delay: "2.5s", x: "-50px", y: "80px", size: "w-1.5 h-1.5" },
+      { delay: "3s", x: "70px", y: "90px", size: "w-2 h-2" },
+      { delay: "0.8s", x: "-130px", y: "-40px", size: "w-1 h-1" },
+    ];
+
+    const colorBlobs = [
+      { color: "bg-blue-400/20", delay: "0s", x: "-90px", y: "-50px", size: "w-8 h-8" },
+      { color: "bg-amber-400/20", delay: "1s", x: "100px", y: "-30px", size: "w-6 h-6" },
+      { color: "bg-indigo-400/20", delay: "2s", x: "-70px", y: "70px", size: "w-10 h-10" },
+      { color: "bg-emerald-400/20", delay: "0.5s", x: "80px", y: "60px", size: "w-7 h-7" },
+      { color: "bg-pink-400/15", delay: "1.5s", x: "0px", y: "-85px", size: "w-5 h-5" },
+    ];
+
+    // Hero Animation V1 Component
+    const HeroAnimation = () => {
+      return (
+        <div className="relative w-full h-64 md:h-72 flex items-center justify-center">
+          {/* Color blobs - background layer */}
+          {colorBlobs.map((blob, index) => (
+            <div
+              key={`blob-${index}`}
+              className={`absolute ${blob.size} ${blob.color} rounded-full blur-sm animate-float-gentle`}
+              style={{
+                left: `calc(50% + ${blob.x})`,
+                top: `calc(50% + ${blob.y})`,
+                animationDelay: blob.delay,
+                animationDuration: "8s",
+                '--dur': '8s'
+              }}
+            />
+          ))}
+
+          {/* Sparkles */}
+          {sparkles.map((sparkle, index) => (
+            <div
+              key={`sparkle-${index}`}
+              className={`absolute ${sparkle.size} bg-amber-300 rounded-full animate-sparkle`}
+              style={{
+                left: `calc(50% + ${sparkle.x})`,
+                top: `calc(50% + ${sparkle.y})`,
+                animationDelay: sparkle.delay,
+              }}
+            />
+          ))}
+
+          {/* Floating Japanese characters */}
+          {floatingElements.map((el, index) => (
+            <span
+              key={`char-${index}`}
+              className={`absolute font-japanese text-2xl md:text-3xl font-bold ${el.color} animate-float-char drop-shadow-sm`}
+              style={{
+                left: `calc(50% + ${el.x})`,
+                top: `calc(50% + ${el.y})`,
+                animationDelay: el.delay,
+                animationDuration: el.duration,
+                '--dur': el.duration
+              }}
+            >
+              {el.char}
+            </span>
+          ))}
+
+          {/* Floating file icons */}
+          <div
+            className="absolute animate-float-icon text-blue-400/70"
+            style={{ left: "calc(50% - 150px)", top: "calc(50% - 20px)", animationDelay: "0.3s" }}
+          >
+            <FileText className="w-6 h-6 md:w-8 md:h-8" />
+          </div>
+          <div
+            className="absolute animate-float-icon text-indigo-400/70"
+            style={{ left: "calc(50% + 145px)", top: "calc(50% + 10px)", animationDelay: "1.8s" }}
+          >
+            <Folder className="w-6 h-6 md:w-8 md:h-8" />
+          </div>
+
+          {/* Central Book Animation */}
+          <div className="relative animate-breathe">
+            {/* Book shadow */}
+            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-32 h-4 bg-indigo-900/10 rounded-full blur-md" />
+            
+            {/* Book base */}
+            <div className="relative">
+              {/* Book cover back */}
+              <div className="absolute w-24 h-32 md:w-28 md:h-36 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-r-md rounded-l-sm transform -rotate-6 shadow-lg" />
+              
+              {/* Book spine */}
+              <div className="absolute w-3 h-32 md:h-36 bg-gradient-to-b from-indigo-600 to-indigo-800 rounded-l-sm transform -translate-x-1 -rotate-6" />
+              
+              {/* Book pages (stacked) */}
+              <div className="absolute w-22 h-30 md:w-26 md:h-34 bg-amber-50 rounded-r-sm transform translate-x-1 translate-y-1 -rotate-4" 
+                   style={{ width: "88px", height: "120px" }} />
+              <div className="absolute w-22 h-30 md:w-26 md:h-34 bg-amber-100 rounded-r-sm transform translate-x-2 translate-y-0.5 -rotate-2" 
+                   style={{ width: "88px", height: "124px" }} />
+              
+              {/* Book cover front (open) */}
+              <div className="relative w-24 h-32 md:w-28 md:h-36 bg-gradient-to-br from-blue-400 to-blue-600 rounded-r-md rounded-l-sm shadow-xl transform rotate-3">
+                {/* Book decoration */}
+                <div className="absolute inset-2 border-2 border-blue-300/30 rounded-sm" />
+                <div className="absolute top-4 left-3 right-3 h-0.5 bg-blue-300/40" />
+                <div className="absolute top-6 left-3 right-5 h-0.5 bg-blue-300/30" />
+                <div className="absolute top-8 left-3 right-4 h-0.5 bg-blue-300/20" />
+                
+                {/* Japanese character on book */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="font-japanese text-3xl md:text-4xl text-white/90 font-bold drop-shadow-md">
+                    日本語
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Speech bubbles */}
+          <div 
+            className="absolute bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-md animate-float-bubble text-sm font-japanese text-indigo-600"
+            style={{ left: "calc(50% - 100px)", top: "calc(50% - 100px)", animationDelay: "0.5s" }}
+          >
+            こんにちは
+          </div>
+          <div 
+            className="absolute bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-md animate-float-bubble text-xs font-japanese text-blue-500"
+            style={{ right: "calc(50% - 100px)", bottom: "calc(50% - 100px)", animationDelay: "2s" }}
+          >
+            がんばって！
+          </div>
+        </div>
+      );
+    };
+
+    // Custom Text Icon Component
+    const TextIconLevel = ({ text }) => (
+      <svg viewBox="0 0 24 24" className="w-full h-full" fill="currentColor">
+        <text x="50%" y="50%" dy=".35em" textAnchor="middle" fontSize={text.length > 2 ? "10" : "16"} fontWeight="900" fontFamily="Nunito, sans-serif">
+          {text}
+        </text>
+      </svg>
+    );
+
+    // Database Mockup
+    const libraryData = [
+      {
+        id: 1,
+        type: 'JLPT',
+        title: 'Materi JLPT N5',
+        badge: 'Beginner',
+        totalFiles: 2121,
+        desc: 'Kumpulan semua file materi pembelajaran JLPT N5 dari modul, kotoba, latihan soal sampai audio choukai.',
+        icon: <TextIconLevel text="N5" />,
+        tags: ['JLPT N5', 'Dasar', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Hiragana', size: '9 File', link: 'https://mega.nz/folder/xvJnGQ7B#syMc4cmwiWL3qAycfZZbPA', qr: 'https://i.imgur.com/63E8yLE.jpeg' },
+          { name: 'Katakana', size: '5 File', link: 'https://mega.nz/folder/UugQlbpL#rNb8lnwmMk40hfujMyErfQ', qr: 'https://i.imgur.com/wgCzCgS.jpeg' },
+          { name: 'Kotoba', size: '88 File', link: 'https://mega.nz/folder/gyIiBCZY#dlcPINJVqGDKN5t0yxK1UQ', qr: 'https://i.imgur.com/23aLqNG.jpeg' },
+          { name: 'Partikel', size: '17 File', link: 'https://mega.nz/folder/Z74wlZha#g2Q8Yoe2rLXmGt2O8NTQ2w', qr: 'https://i.imgur.com/9n2lWS2.jpeg' },
+          { name: 'Bunpou', size: '3 File', link: 'https://mega.nz/folder/9igBgLSD#eTtd9vpAMK8IPmnhbhmOHw', qr: 'https://i.imgur.com/SgXkq5R.jpeg' },
+          { name: 'Perubahan Kata Kerja', size: '2 File', link: 'https://mega.nz/folder/g6pmWCoK#DZaAaPmUysyJzKkjxK6aNA', qr: 'https://i.imgur.com/9hZxHkk.jpeg' },
+          { name: 'Kanji', size: '18 File', link: 'https://mega.nz/folder/l7oR2LyT#7y2Zz0GbDjn24sv1ALP1rQ', qr: 'https://i.imgur.com/kwQaemX.jpeg' },
+          { name: 'Anggota tubuh', size: '7 File', link: 'https://mega.nz/folder/0nBzCR4T#riVEu_dyddK-j4d1hskp3g', qr: 'https://i.imgur.com/iHctQas.jpeg' },
+          { name: 'Minna no nihongo 1', size: '17 File', link: 'https://mega.nz/folder/cvozFLDJ#ucYtDrsIVevvLYwEs1805Q', qr: 'https://i.imgur.com/418Oqjo.jpeg' },
+          { name: 'Video & Materi Genki', size: '27 File', link: 'https://mega.nz/folder/MyIRCJCb#n_0D9rCPYbwF8X1prm6JaQ', qr: 'https://i.imgur.com/b4v5VWQ.jpeg' },
+          { name: 'Marugoto', size: '21 File', link: 'https://mega.nz/folder/1vZyWaBK#cfbjnYYLcoKhJm26MUsInA', qr: 'https://i.imgur.com/WhWATyI.jpeg' },
+          { name: 'Shin Nihongo no Kiso', size: '58 File', link: 'https://mega.nz/folder/FzYjQZTZ#4MWyTo6e9xPSeXiFc0VPKw', qr: 'https://i.imgur.com/9N6qKwC.jpeg' },
+          { name: 'TRY', size: '2 File', link: 'https://mega.nz/folder/Anhw0RoQ#xZZbDEFMuDm36lAoDZjV_A', qr: 'https://i.imgur.com/KQrJhK6.jpeg' },
+          { name: 'Soumatome', size: '2 File', link: 'https://mega.nz/folder/oigARahY#zGYARofFqJosAXNfeBVLVw', qr: 'https://i.imgur.com/n7gWyOB.jpeg' },
+          { name: 'Audio Choukai', size: '290 File', link: 'https://mega.nz/folder/FvhVUQgJ#LVg_IdaThIrOlsoQ7YlS3w', qr: 'https://i.imgur.com/4eTIZLV.jpeg' },
+          { name: 'Latihan & Contoh Soal', size: '29 File', link: 'https://mega.nz/folder/ljohxSDI#fbyv1hs-Fjro_jLFUewmaA', qr: 'https://i.imgur.com/NzDqvEr.jpeg' },
+          { name: 'Rodoku', size: '5 File', link: 'https://mega.nz/folder/d6pyXCKD#Xi490KRePfxIQbvQow_7AA', qr: 'https://i.imgur.com/6wM7nlX.jpeg' },
+          { name: 'Shougakukan', size: '11 File', link: 'https://mega.nz/folder/M6AGwJDK#5nGAIVb_idXQaIjRo4qjfQ', qr: 'https://i.imgur.com/CYjkkQS.jpeg' },
+          { name: 'Dongeng Bahasa Jepang', size: '26 File', link: 'https://mega.nz/folder/NrYRjBKb#ofVSaiJxbhD4rpa4ai_Rjw', qr: 'https://i.imgur.com/YkHunMw.jpeg' },
+          { name: 'Random', size: '343 File', link: 'https://mega.nz/folder/J7I0hKDA#rNe3Esjj6560jTdKyWpDkg', qr: 'https://i.imgur.com/PN45f96.jpeg' }
+        ]
+      },
+      {
+        id: 2,
+        type: 'JLPT',
+        title: 'Materi JLPT N4',
+        badge: 'Pre-Intermediate',
+        totalFiles: 175,
+        desc: 'Kumpulan semua file materi pembelajaran lanjutan JLPT N4 dari modul, kotoba, latihan soal sampai audio choukai.',
+        icon: <TextIconLevel text="N4" />,
+        tags: ['JLPT N4', 'Menengah Bawah', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Kotoba', size: '4 File', link: 'https://mega.nz/folder/RixlnLxQ#uGSoD9flAFa1pRdJeH7njw', qr: 'https://i.imgur.com/0Q8ZFHd.jpeg' },
+          { name: 'Kanji', size: '13 File', link: 'https://mega.nz/folder/EmpT3L7T#LIpdCHlkn1pVQdGeO2AJ6w', qr: 'https://i.imgur.com/ObNW0LD.jpeg' },
+          { name: 'Bunpou', size: '7 File', link: 'https://mega.nz/folder/U65xCaoI#9IjMMrAEBMq97drjFQN_fA', qr: 'https://i.imgur.com/WUIYZre.jpeg' },
+          { name: 'Perubahan bentuk kata kerja', size: '4 File', link: 'https://mega.nz/folder/V3YiyLaL#zwN_LObdoPe99fpooQAx2A', qr: 'https://i.imgur.com/rdhOv6S.jpeg' },
+          { name: 'Minna no Nihongo 2', size: '16 File', link: 'https://mega.nz/folder/ZihFRITb#nh-LTUXNgq6rsQwRKN6HNw', qr: 'https://i.imgur.com/718AGZ9.jpeg' },
+          { name: 'Marugoto A2', size: '11 File', link: 'https://mega.nz/folder/NyAV1Jja#nszkcWwa_BSGIAfP4PTdug', qr: 'https://i.imgur.com/OMKtabP.jpeg' },
+          { name: 'Irodori', size: '64 File', link: 'https://mega.nz/folder/Y6xjRB4T#GJzVZ-t71LCOMDMA_p0lCQ', qr: 'https://i.imgur.com/0n2ZA7U.jpeg' },
+          { name: 'Rangkuman', size: '1 File', link: 'https://mega.nz/folder/4rJkTKqI#beoOhIgf-on6vYM0MPXZ1A', qr: 'https://i.imgur.com/NhN2bj7.jpeg' },
+          { name: 'Choukai', size: '39 File', link: 'https://mega.nz/folder/wmYVlSwK#yrbAuOS5sIXi8QvPrNVYWQ', qr: 'https://i.imgur.com/XbuDN9k.jpeg' },
+          { name: 'Latihan Soal', size: '13 File', link: 'https://mega.nz/folder/s3wQwSZb#lKkIBnHy5W4EInlN1n5iTQ', qr: 'https://i.imgur.com/1PGzWbm.jpeg' },
+          { name: 'Random', size: '3 File', link: 'https://mega.nz/folder/sjpwxRwQ#Zppr9AbBZRk8aMY36WuRzQ', qr: 'https://i.imgur.com/WYfPG0n.jpeg' }
+        ]
+      },
+      {
+        id: 3,
+        type: 'JLPT',
+        title: 'Materi JLPT N3',
+        badge: 'Intermediate',
+        totalFiles: 131,
+        desc: 'Kumpulan semua file materi pembelajaran tingkat menengah JLPT N3 dari modul, kotoba, latihan soal sampai audio choukai.',
+        icon: <TextIconLevel text="N3" />,
+        tags: ['JLPT N3', 'Menengah', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Kotoba', size: '15 File', link: 'https://mega.nz/folder/NzQSGBQC#C5CsT2KNp8t-v01IvCH4kg', qr: 'https://i.imgur.com/RDaiTiY.jpeg' },
+          { name: 'Bunpou', size: '2 File', link: 'https://mega.nz/folder/lipgWb7J#DGtGlnP2-aZfLJGndUuh8g', qr: 'https://i.imgur.com/oyxIKDc.jpeg' },
+          { name: 'Soumatome', size: '16 File', link: 'https://mega.nz/folder/1ihAFChb#CUi7VEtMvX3TTCTEHalgMQ', qr: 'https://i.imgur.com/mfWisku.jpeg' },
+          { name: 'Shin Kanzen Master', size: '1 File', link: 'https://mega.nz/folder/4jARVRrL#m9XfKDuchJ5aZOpqjVDCKw', qr: 'https://i.imgur.com/YCvj9K0.jpeg' },
+          { name: 'Choukai', size: '86 File', link: 'https://mega.nz/folder/46hyiKwK#q3LxVHb4aUUKtdUq0pm38A', qr: 'https://i.imgur.com/hWp4yga.jpeg' },
+          { name: 'Latihan Soal', size: '9 File', link: 'https://mega.nz/folder/gihT0TzC#ZiWDTv0Ohdqrs2hkOQpB9w', qr: 'https://i.imgur.com/2tcmi2r.jpeg' },
+          { name: 'Random', size: '2 File', link: 'https://mega.nz/folder/4ygyQIxS#gHIw8cMgamYmcA3K_ELqrQ', qr: 'https://i.imgur.com/sQNvy9v.jpeg' }
+        ]
+      },
+      {
+        id: 4,
+        type: 'JLPT',
+        title: 'Materi JLPT N2',
+        badge: 'Pre-Advanced',
+        totalFiles: 439,
+        desc: 'Kumpulan file materi pembelajaran tingkat lanjut JLPT N2 dari modul, latihan soal sampai audio choukai.',
+        icon: <TextIconLevel text="N2" />,
+        tags: ['JLPT N2', 'Menengah Atas', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Bunpou', size: '13 File', link: 'https://mega.nz/folder/hqwCgC6C#Q8lLWmraMhwAQqgSX75kGw', qr: 'https://i.imgur.com/qfenSch.jpeg' },
+          { name: 'Shinkanzen Master N2', size: '4 File', link: 'https://mega.nz/folder/NuRwAIAQ#5WKbT_bvIs6TLo_hEDkhvw', qr: 'https://i.imgur.com/5GHLtSp.jpeg' },
+          { name: 'Soumatome N2', size: '6 File', link: 'https://mega.nz/folder/kjYSXJzD#c6w0_NeRMjF5LN-yNN7VYA', qr: 'https://i.imgur.com/esIyFfz.jpeg' },
+          { name: 'Choukai', size: '410 File', link: 'https://mega.nz/folder/k7gADI7K#mX1BrZX4Xe_4Qv74bPZDAw', qr: 'https://i.imgur.com/oNI6klC.jpeg' },
+          { name: 'Latihan Soal', size: '5 File', link: 'https://mega.nz/folder/U7gTUBbI#KQyT37Lz2vF8hkoe6u9sOg', qr: 'https://i.imgur.com/gZh6gc4.jpeg' },
+          { name: 'Random', size: '1 File', link: 'https://mega.nz/folder/J2pkkbIT#o8lcGpoxxZfzOrD5qCbTmQ', qr: 'https://i.imgur.com/8cBxsxM.jpeg' }
+        ]
+      },
+      {
+        id: 5,
+        type: 'JLPT',
+        title: 'Materi JLPT N1',
+        badge: 'Advanced',
+        totalFiles: 149,
+        desc: 'Kumpulan file materi pembelajaran tingkat mahir JLPT N1 dari modul, latihan soal sampai audio choukai.',
+        icon: <TextIconLevel text="N1" />,
+        tags: ['JLPT N1', 'Mahir', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Bunpou', size: '2 File', link: 'https://mega.nz/folder/t7pjXBoQ#cDBKe1UaNuPwv695o4zSMQ', qr: 'https://i.imgur.com/RxsLJ6x.jpeg' },
+          { name: 'Shinkanzen Master N1', size: '5 File', link: 'https://mega.nz/folder/VnxX0IKY#GhcbqRiF0kIf_U91A5WbpA', qr: 'https://i.imgur.com/iQbtxhU.jpeg' },
+          { name: 'Soumatome N1', size: '4 File', link: 'https://mega.nz/folder/BjJj1ACR#5UhpPXU_Cp4HTfOf43YoEw', qr: 'https://i.imgur.com/uYJ9giv.jpeg' },
+          { name: 'Choukai', size: '127 File', link: 'https://mega.nz/folder/lq5mhJIS#bvEm6wOm6OP3pCn8qTf96A', qr: 'https://i.imgur.com/ahp2MBp.jpeg' },
+          { name: 'Latihan Soal', size: '7 File', link: 'https://mega.nz/folder/JrAjiZjC#aCsgP_dniGghZ7rjzGCYXQ', qr: 'https://i.imgur.com/YVFq1xS.jpeg' },
+          { name: 'Random', size: '4 File', link: 'https://mega.nz/folder/wrIzCLbQ#z0U-5AlxE38zoivkOwGAZg', qr: 'https://i.imgur.com/k9v9sqn.jpeg' }
+        ]
+      },
+      {
+        id: 6,
+        type: 'JLPT',
+        title: 'Materi Tambahan JLPT',
+        badge: 'All Levels',
+        totalFiles: 357,
+        desc: 'Kumpulan soal dan buku latihan resmi JLPT untuk seluruh tingkat kompetensi bahasa Jepang (N5 - N1).',
+        icon: <TextIconLevel text="+" />,
+        tags: ['JLPT', 'Tambahan', 'Soal', 'Official'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { 
+            name: 'Kumpulan Semua Soal JLPT', 
+            size: '193 File', 
+            isNested: true,
+            subFolders: [
+              { name: 'Level N5', link: 'https://mega.nz/folder/JrZ2EYTD#lMtV3q9VWQWGZZAp_wrR9w', qr: 'https://i.imgur.com/2QQcWZL.jpeg' },
+              { name: 'Level N4', link: 'https://mega.nz/folder/JrZ2EYTD#lMtV3q9VWQWGZZAp_wrR9w', qr: 'https://i.imgur.com/2QQcWZL.jpeg' },
+              { name: 'Level N3', link: 'https://mega.nz/folder/4zgEFDYD#-Mg1fKvAy5pFeKvis16EuA', qr: 'https://i.imgur.com/8hucJx4.jpeg' },
+              { name: 'Level N2', link: 'https://mega.nz/folder/A3IS1aJB#7OhJvPH2uHtfuT_v0Ub_sg', qr: 'https://i.imgur.com/3kd52ih.jpeg' },
+              { name: 'Level N1', link: 'https://mega.nz/folder/86xzVQQR#xJkgcZVrvkeg6cigFQLjAw', qr: 'https://i.imgur.com/KD1JoIK.jpeg' }
+            ]
+          },
+          { 
+            name: 'JLPT Official Practice Book', 
+            size: '164 File', 
+            isNested: true,
+            subFolders: [
+              { name: 'Level N5', link: 'https://mega.nz/folder/V6ZGzZgT#nmn7VNd8xa7sSsyhPmq5tQ', qr: 'https://i.imgur.com/fI59xBh.jpeg' },
+              { name: 'Level N4', link: 'https://mega.nz/folder/42ADjaTY#looeWlipO1oSbaEqshppfw', qr: 'https://i.imgur.com/zeRPr7k.jpeg' },
+              { name: 'Level N3', link: 'https://mega.nz/folder/5vYlnLxD#P010Yj540K_CF7wlo3UCVw', qr: 'https://i.imgur.com/eAiHy2a.jpeg' },
+              { name: 'Level N2', link: 'https://mega.nz/folder/Qz5ThRhA#yO_9QJc7FT4PQUps9rf1EA', qr: 'https://i.imgur.com/tSd70YO.jpeg' },
+              { name: 'Level N1', link: 'https://mega.nz/folder/JzpGhAyL#FraP7OE2X4ouao803480pw', qr: 'https://i.imgur.com/zoqSZUr.jpeg' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        type: 'JFT',
+        title: 'Materi JFT',
+        badge: 'JFT-Basic',
+        totalFiles: 68,
+        desc: 'Kumpulan file materi persiapan ujian JFT-Basic meliputi bunpou, dokkai, dan contoh soal.',
+        icon: <TextIconLevel text="JFT" />,
+        tags: ['JFT', 'JFT-Basic', 'PDF', 'Audio'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Bunpou', size: '1 File', link: 'https://mega.nz/folder/QromjJwA#LiCTNaPMoywzjTqAjXFSzw', qr: 'https://i.imgur.com/X4Xb8k7.jpeg' },
+          { name: 'Dokkai', size: '1 File', link: 'https://mega.nz/folder/BiZSkRba#wJITBUoT40lfhydr7rcMTA', qr: 'https://i.imgur.com/2howOyD.jpeg' },
+          { name: 'Latihan & Contoh Soal', size: '66 File', link: 'https://mega.nz/folder/NjBAjLxa#3IRHdtpzQ_8lVQg2ij_XOA', qr: 'https://i.imgur.com/YObLQoL.jpeg' }
+        ]
+      },
+      {
+        id: 8,
+        type: 'SSW',
+        title: 'Materi SSW',
+        badge: 'Tokutei Ginou',
+        totalFiles: 389,
+        desc: 'Kumpulan file materi ujian SSW (Tokutei Ginou) untuk 14 bidang keahlian kerja di Jepang.',
+        icon: <TextIconLevel text="SSW" />,
+        tags: ['SSW', 'Tokutei Ginou', 'PDF', 'Kerja'],
+        fileTypes: ['pdf', 'doc', 'excel', 'video', 'image'],
+        files: [
+          { name: 'Airport Ground Handling', size: '3 File', link: 'https://mega.nz/folder/NjAkzLpJ#seZxFB3SVE_8Fva2zc_K-w', qr: 'https://i.imgur.com/2moYlgh.jpeg' },
+          { name: 'Jidousha Seibi', size: '23 File', link: 'https://mega.nz/folder/ZmhHHZha#39PLpI_6UWnYXsO9fozFKA', qr: 'https://i.imgur.com/avhpB0z.jpeg' },
+          { name: 'Building Cleaning', size: '3 File', link: 'https://mega.nz/folder/1yoQUADQ#SayV7cY6ANyNvLLssWqUiQ', qr: 'https://i.imgur.com/Z7V7Mnb.jpeg' },
+          { name: 'Driver', size: '5 File', link: 'https://mega.nz/folder/JrwizDyC#rERTIvAaBYo8sK0tsMJVpw', qr: 'https://i.imgur.com/bKhsJ5h.jpeg' },
+          { name: 'Kaigo', size: '159 File', link: 'https://mega.nz/folder/YuxyEYpb#_OgUFPGhzxRvV99sFWV1Qg', qr: 'https://i.imgur.com/IzqCXd5.jpeg' },
+          { name: 'Konstruksi', size: '55 File', link: 'https://mega.nz/folder/s6gUHIRK#whpb5HZ_dGEMZZihF5tcaQ', qr: 'https://i.imgur.com/oe47eiE.jpeg' },
+          { name: 'Manufaktur', size: '3 File', link: 'https://mega.nz/folder/JyAUXSRI#-yG7hck95xlAUxVn9UULrQ', qr: 'https://i.imgur.com/HqjS6h6.jpeg' },
+          { name: 'Pengolahan Makanan', size: '69 File', link: 'https://mega.nz/folder/czQVHSCI#b8jhwqyNfBicYdojiSX3CA', qr: 'https://i.imgur.com/4vdIF6H.jpeg' },
+          { name: 'Perhotelan', size: '8 File', link: 'https://mega.nz/folder/lzRXkLiJ#u5W7ZQVxPCTJ3pnaql9gWg', qr: 'https://i.imgur.com/wzCZICU.jpeg' },
+          { name: 'Perikanan Budidaya', size: '6 File', link: 'https://mega.nz/folder/4vQXHaCT#UugXN5vVnz_fq3W2NQNyYA', qr: 'https://i.imgur.com/0XoUw23.jpeg' },
+          { name: 'Perikanan Kapal Tangkap', size: '8 File', link: 'https://mega.nz/folder/Y2xU3LhA#xpiwUZdchDp8nwDBz2kFZQ', qr: 'https://i.imgur.com/xpIBp0A.jpeg' },
+          { name: 'Pertanian', size: '12 File', link: 'https://mega.nz/folder/N2I2FYqT#GkQYjYLnPq5X6XGWyGPp7A', qr: 'https://i.imgur.com/qGmJjxX.jpeg' },
+          { name: 'Peternakan', size: '20 File', link: 'https://mega.nz/folder/4ygmFKrB#TKX394SrxzFXYFpjRR-88A', qr: 'https://i.imgur.com/XS0uDot.jpeg' },
+          { name: 'Restoran', size: '15 File', link: 'https://mega.nz/folder/1v4yTSKb#9SD666HlE-5SGMHcEjernQ', qr: 'https://i.imgur.com/3E2GKNV.jpeg' }
+        ]
+      }
+    ];
+
+    const dummyCommentsData = [
+      { id: 'd1', cardId: 1, text: 'wahhh makasih bgt ini ngebantu parah sihh buat n5 😭🙏', timestamp: Date.now() - 86400000 * 2, userId: 'dummy1', author: 'ryuu', parentId: null },
+      { id: 'd2', cardId: 1, text: 'Audionya jernih euyy mantap. Terimakasih tim JLC!', timestamp: Date.now() - 86400000 * 5, userId: 'dummy2', author: 'Ahmad_01', parentId: null },
+      { id: 'd3', cardId: 1, text: 'Iya setuju banget, dari kemaren nyari yg jernih susah bgt dapetnya', timestamp: Date.now() - 86400000 * 4, userId: 'dummy3', author: 'Nisaaa', parentId: 'd2' },
+      { id: 'd4', cardId: 1, text: 'akhirnya nemu juga wkwk dr kmarin nyari2 ngga dapet. makasih kakak2 tim jlc 🌸', timestamp: Date.now() - 86400000 * 12, userId: 'dummy4', author: '🌸 matcha 🌸', parentId: null },
+      { id: 'd5', cardId: 2, text: 'irodorinya lkap bgt bg', timestamp: Date.now() - 86400000 * 3, userId: 'dummy5', author: 'anonim', parentId: null },
+      { id: 'd6', cardId: 2, text: 'Latihan soalnya lumayan bikin pusing tp asik wkwk.', timestamp: Date.now() - 86400000 * 7, userId: 'dummy6', author: 'Budi S.', parentId: null },
+      { id: 'd7', cardId: 3, text: 'choukai n3 emg secepet ini kah aslinya? 💀', timestamp: Date.now() - 86400000 * 1, userId: 'dummy7', author: 'sukuna_wife', parentId: null },
+      { id: 'd8', cardId: 3, text: 'Rangkuman bunpou nya ngebantu bgt jujurr. Makasih tim jlc udah nyediain gratis 🙌', timestamp: Date.now() - 86400000 * 4, userId: 'dummy8', author: 'hanif_99', parentId: null },
+      { id: 'd9', cardId: 3, text: 'semangat belajarnya bg', timestamp: Date.now() - 86400000 * 3, userId: 'dummy9', author: '🐈⬛', parentId: 'd8' },
+      { id: 'd10', cardId: 3, text: 'ada yg open mabar bahas soal try ngga ni', timestamp: Date.now() - 86400000 * 9, userId: 'dummy10', author: 'm2c7', parentId: null },
+      { id: 'd11', cardId: 4, text: 'daging semua gilaak thx bgt tim jlc', timestamp: Date.now() - 86400000 * 2, userId: 'dummy11', author: 'Fajar', parentId: null },
+      { id: 'd12', cardId: 5, text: 'Bismillah n1 taun depan nembus amiin', timestamp: Date.now() - 86400000 * 6, userId: 'dummy12', author: 'Hanni_fan', parentId: null },
+      { id: 'd13', cardId: 5, text: 'shinkanzen master the best lahh pokoknya', timestamp: Date.now() - 86400000 * 11, userId: 'dummy13', author: 'anonim', parentId: null },
+      { id: 'd14', cardId: 6, text: 'official emang udh pling bener dah acuan utamanya. thx jlc 🙏', timestamp: Date.now() - 86400000 * 3, userId: 'dummy14', author: 'reza', parentId: null },
+      { id: 'd15', cardId: 6, text: 'buat tryout mandiri mantap ini', timestamp: Date.now() - 86400000 * 8, userId: 'dummy15', author: 'j2m9', parentId: null },
+      { id: 'd16', cardId: 7, text: 'JFT basic cuss sikat wkwk', timestamp: Date.now() - 86400000 * 5, userId: 'dummy16', author: 'wibu_elit', parentId: null },
+      { id: 'd17', cardId: 8, text: 'materi kaigo ny banyak betttt aslii thx bgtt kakak2 jlc', timestamp: Date.now() - 86400000 * 1, userId: 'dummy17', author: 'Siti', parentId: null },
+      { id: 'd18', cardId: 8, text: 'perhotelan akhirnya adaa nyari kmana mana kaga nemu. terimakasihhh', timestamp: Date.now() - 86400000 * 4, userId: 'dummy18', author: 'w4s2', parentId: null },
+      { id: 'd19', cardId: 8, text: 'Otw TG 🔥🔥🔥', timestamp: Date.now() - 86400000 * 10, userId: 'dummy19', author: 'Kurniawan', parentId: null }
+    ];
+
+    const glassCard = "bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-2xl shadow-xl dark:shadow-2xl transition-all duration-300";
+    const glassButton = "px-3 md:px-6 py-1.5 md:py-2.5 bg-white/40 dark:bg-white/5 backdrop-blur-md border border-black/10 dark:border-white/20 rounded-full hover:bg-black/5 dark:hover:bg-white/20 transition-all duration-300 text-[10px] md:text-sm font-medium tracking-wide flex items-center justify-center whitespace-nowrap text-neutral-700 dark:text-neutral-300";
+
+    const ScrollReveal = ({ children, delay = 0, className = '' }) => {
+      const [isVisible, setIsVisible] = useState(false);
+      const domRef = useRef();
+
+      useEffect(() => {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              setIsVisible(true);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        if (domRef.current) observer.observe(domRef.current);
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div
+          ref={domRef}
+          className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'} ${className}`}
+          style={{ transitionDelay: `${delay}ms` }}
+        >
+          {children}
+        </div>
+      );
+    };
+
+    // View Detail Kategori (Halaman 2)
+    function CategoryDetail({ category, onBack }) {
+      const [openQR, setOpenQR] = useState(null);
+      const [openNested, setOpenNested] = useState(null);
+      const [openNestedQR, setOpenNestedQR] = useState(null);
+
+      useEffect(() => {
+        window.scrollTo(0, 0);
+      }, []);
+
+      return (
+        <div className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 pt-28 pb-32 min-h-screen">
+          <ScrollReveal>
+            <button onClick={onBack} className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors mb-8 font-medium text-sm w-fit">
+              <ArrowLeft className="w-4 h-4" /> Kembali ke Koleksi
+            </button>
+          </ScrollReveal>
+
+          <ScrollReveal delay={100}>
+            <div className={`${glassCard} overflow-hidden`}>
+              <div className="bg-black/5 dark:bg-white/10 backdrop-blur-2xl px-6 py-5 md:py-6 border-b border-black/5 dark:border-white/10 relative">
+                <div className="absolute inset-0 bg-gradient-to-b from-black/5 dark:from-white/5 to-transparent pointer-events-none"></div>
+                <h2 className="text-xl md:text-2xl font-extrabold text-neutral-900 dark:text-white tracking-wide text-center relative z-10">Daftar Folder Materi</h2>
+              </div>
+              
+              <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                {category.files.map((file, idx) => (
+                  <div key={idx} className="flex flex-col p-4 md:p-5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 transition-colors">
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-start gap-3 md:gap-4">
+                        <div className="w-10 h-10 rounded-lg bg-black/10 dark:bg-black/30 flex items-center justify-center border border-black/5 dark:border-white/10 shrink-0 text-amber-500 dark:text-amber-400">
+                          <Folder className="w-5 h-5" fill="currentColor" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-neutral-900 dark:text-white font-medium text-sm md:text-base break-words">{file.name}</h4>
+                          <p className="text-neutral-500 dark:text-neutral-400 text-xs mt-1">Isi: {file.size}</p>
+                        </div>
+                      </div>
+                      
+                      {file.isNested ? (
+                        <div className="flex flex-row gap-2 w-full mt-2">
+                          <button 
+                            onClick={() => {
+                              setOpenNested(openNested === idx ? null : idx);
+                              setOpenQR(null);
+                            }}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-black hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors rounded-lg text-xs font-bold tracking-wide shadow-lg"
+                          >
+                            Pilih Level <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openNested === idx ? 'rotate-180' : ''}`} />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex flex-row gap-2 w-full mt-2">
+                          <a 
+                            href={file.link} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-black hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors rounded-lg text-xs font-bold tracking-wide shadow-lg"
+                          >
+                            Buka Folder <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                          <button 
+                            onClick={() => {
+                              setOpenQR(openQR === idx ? null : idx);
+                              setOpenNested(null);
+                            }}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-900 text-white dark:bg-white dark:text-black hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors rounded-lg text-xs font-bold tracking-wide shadow-lg"
+                          >
+                            Buka QR <QrCode className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Standar QR Dropdown */}
+                    {!file.isNested && openQR === idx && (
+                      <div className="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex flex-col items-center animate-fade-in relative">
+                        <button 
+                          onClick={() => setOpenQR(null)}
+                          className="absolute top-4 right-2 p-1.5 bg-black/5 dark:bg-white/10 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/20 transition-colors rounded-full z-10"
+                          title="Tutup QR"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                        <div className="bg-white p-3 rounded-xl shadow-lg mb-3">
+                          <img 
+                            src={file.qr} 
+                            alt={`QR Code ${file.name}`} 
+                            className="w-28 h-28 object-contain rounded-md"
+                            loading="lazy"
+                          />
+                        </div>
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400 text-center font-medium">Scan QR untuk mengakses folder via device lain</p>
+                      </div>
+                    )}
+
+                    {/* Nested Folder Dropdown */}
+                    {file.isNested && openNested === idx && (
+                      <div className="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex flex-col gap-3 animate-fade-in relative">
+                        <button 
+                          onClick={() => setOpenNested(null)}
+                          className="absolute -top-1 right-0 p-1.5 bg-black/5 dark:bg-white/10 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/20 transition-colors rounded-full z-10"
+                          title="Tutup Panel"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                        <h5 className="text-neutral-900 dark:text-white text-sm font-bold mb-1">Pilih Level Kompetensi</h5>
+                        
+                        {file.subFolders.map((sub, subIdx) => (
+                          <div key={subIdx} className="flex flex-col bg-black/5 dark:bg-black/20 rounded-lg p-3 border border-black/5 dark:border-white/5">
+                            <div className="flex justify-between items-center gap-2">
+                              <span className="text-neutral-900 dark:text-white font-medium text-sm">{sub.name}</span>
+                              <div className="flex gap-2 shrink-0">
+                                <a 
+                                  href={sub.link} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  className="px-3 py-1.5 bg-neutral-900 text-white dark:bg-white dark:text-black rounded text-[10px] font-bold hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors flex items-center gap-1"
+                                >
+                                  Buka <ExternalLink className="w-3 h-3" />
+                                </a>
+                                <button 
+                                  onClick={() => setOpenNestedQR(openNestedQR === `${idx}-${subIdx}` ? null : `${idx}-${subIdx}`)}
+                                  className={`px-3 py-1.5 rounded text-[10px] font-bold transition-colors flex items-center gap-1 border border-black/10 dark:border-white/20 ${openNestedQR === `${idx}-${subIdx}` ? 'bg-neutral-900 text-white dark:bg-white dark:text-black' : 'bg-black/5 text-neutral-900 hover:bg-black/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/20'}`}
+                                >
+                                  QR <QrCode className="w-3 h-3" />
+                                </button>
+                              </div>
+                            </div>
+                            
+                            {openNestedQR === `${idx}-${subIdx}` && (
+                              <div className="mt-3 pt-3 border-t border-black/10 dark:border-white/10 flex flex-col items-center animate-fade-in">
+                                <div className="bg-white p-2 rounded-lg shadow-lg mb-2">
+                                  <img 
+                                    src={sub.qr} 
+                                    alt={`QR Code ${sub.name}`} 
+                                    className="w-24 h-24 object-contain rounded-md"
+                                    loading="lazy"
+                                  />
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      );
+    }
+
+    // View Utama (Halaman 1)
+    function App() {
+      const [filter, setFilter] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedCategory, setSelectedCategory] = useState(null);
+      const [splashState, setSplashState] = useState('visible');
+      const [placeholderText, setPlaceholderText] = useState('');
+      const [phraseIndex, setPhraseIndex] = useState(0);
+      const [isDeleting, setIsDeleting] = useState(false);
+      const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+      const [isMenuOpen, setIsMenuOpen] = useState(false);
+      
+      // Firebase State & Comments
+      const [db, setDb] = useState(null);
+      const [user, setUser] = useState(null);
+      const [fbModules, setFbModules] = useState(null);
+      const [comments, setComments] = useState(dummyCommentsData); 
+      const [activeModalItem, setActiveModalItem] = useState(null);
+      
+      const [authorName, setAuthorName] = useState('');
+      const [isAnonymous, setIsAnonymous] = useState(false);
+      const [commentInput, setCommentInput] = useState('');
+      const [replyingTo, setReplyingTo] = useState(null);
+      const [expandedReplies, setExpandedReplies] = useState({});
+      
+      const [commentPlaceholderText, setCommentPlaceholderText] = useState('');
+      const [commentPhraseIndex, setCommentPhraseIndex] = useState(0);
+      const [isCommentDeleting, setIsCommentDeleting] = useState(false);
+      const [commentError, setCommentError] = useState('');
+
+      useEffect(() => {
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', theme);
+      }, [theme]);
+
+      const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+
+      const scrollToFooter = () => {
+        setIsMenuOpen(false);
+        const footer = document.getElementById('global-footer');
+        if (footer) footer.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      };
+
+      // Inisialisasi Firebase Backend
+      useEffect(() => {
+        const initFirebase = async () => {
+          try {
+            const nativeImport = new Function('url', 'return import(url)');
+            
+            const fbApp = await nativeImport('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+            const fbAuth = await nativeImport('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+            const fbStore = await nativeImport('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+            
+            setFbModules({ ...fbApp, ...fbAuth, ...fbStore });
+
+            if (typeof __firebase_config === 'undefined') {
+              console.warn("Kredensial Firebase tidak ditemukan. Backend dinonaktifkan.");
+              return;
+            }
+
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = fbApp.initializeApp(firebaseConfig);
+            const auth = fbAuth.getAuth(app);
+            const database = fbStore.getFirestore(app);
+
+            setDb(database);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await fbAuth.signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await fbAuth.signInAnonymously(auth);
+            }
+
+            fbAuth.onAuthStateChanged(auth, setUser);
+          } catch (error) {
+            console.error("Gagal inisialisasi backend:", error);
+          }
+        };
+        initFirebase();
+      }, []);
+
+      // Pull Data Komentar
+      useEffect(() => {
+        if (!user || !db || !fbModules) return;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const commentsRef = fbModules.collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+
+        const unsubscribe = fbModules.onSnapshot(commentsRef, (snapshot) => {
+          const fetchedData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          
+          // Merger real-time payload dan statis data
+          const combinedData = [...fetchedData, ...dummyCommentsData];
+          
+          // Filter duplikasi (opsional jika bentrok ID) & Sortir berdasarkan waktu
+          const uniqueData = combinedData.filter((v, i, a) => a.findIndex(v2 => (v2.id === v.id)) === i);
+          uniqueData.sort((a, b) => b.timestamp - a.timestamp);
+          
+          setComments(uniqueData);
+        }, (error) => {
+          console.error("Error penarikan data komentar:", error);
+        });
+
+        return () => unsubscribe();
+      }, [user, db, fbModules]);
+
+      // Push Data Komentar
+      const handlePostComment = async (cardId) => {
+        if (!user || !db || !fbModules || !commentInput.trim()) return;
+        
+        const textToPost = commentInput.trim();
+
+        // Validasi Content Filter
+        const badWords = ['bodoh', 'tolol', 'goblok', 'anjing', 'babi', 'bangsat', 'bajingan', 'asu', 'kontol', 'memek', 'ngentot', 'fuck', 'shit', 'bitch', 'idiot', 'lonte', 'sampah'];
+        const hasBadWord = badWords.some(word => textToPost.toLowerCase().includes(word));
+
+        if (hasBadWord) {
+          setCommentError('Sistem menolak: Teks mengandung bahasa tidak pantas atau ujaran kebencian.');
+          setTimeout(() => setCommentError(''), 4000);
+          return;
+        }
+
+        setCommentInput(''); 
+        const finalAuthor = isAnonymous ? 'anonim' : (authorName.trim() || `User-${user.uid.substring(0, 5)}`);
+        
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        try {
+          const commentsRef = fbModules.collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+          
+          const payload = {
+            cardId: cardId,
+            text: textToPost,
+            timestamp: Date.now(),
+            userId: user.uid,
+            author: finalAuthor,
+            parentId: replyingTo ? (replyingTo.parentId || replyingTo.id) : null,
+            replyTarget: replyingTo ? replyingTo.author : null
+          };
+
+          await fbModules.addDoc(commentsRef, payload);
+          setReplyingTo(null); 
+        } catch (error) {
+          console.error("Gagal memposting komentar:", error);
+          setCommentInput(textToPost); 
+        }
+      };
+
+      const toggleReplies = (id) => {
+        setExpandedReplies(prev => ({ ...prev, [id]: !prev[id] }));
+      };
+
+      useEffect(() => {
+        const phrases = ['Cari file materi...', 'Cari file modul...', 'Cari file kotoba...', 'Cari file bunpou...', 'Cari buku JLPT...'];
+        const currentPhrase = phrases[phraseIndex];
+        const timer = setTimeout(() => {
+          if (!isDeleting && placeholderText === currentPhrase) {
+            setTimeout(() => setIsDeleting(true), 1500);
+          } else if (isDeleting && placeholderText === '') {
+            setIsDeleting(false);
+            setPhraseIndex((prev) => (prev + 1) % phrases.length);
+          } else {
+            setPlaceholderText(currentPhrase.substring(0, placeholderText.length + (isDeleting ? -1 : 1)));
+          }
+        }, isDeleting ? 50 : 100);
+        return () => clearTimeout(timer);
+      }, [placeholderText, isDeleting, phraseIndex]);
+
+      useEffect(() => {
+        if (!activeModalItem) return;
+        const phrases = ['Ada pertanyaan terkait materi?', 'Bagikan pemikiranmu ke user lain...', 'Ketik sesuatu...'];
+        
+        if (commentPlaceholderText === '') {
+          setCommentPhraseIndex(Math.floor(Math.random() * phrases.length));
+        }
+
+        const currentPhrase = phrases[commentPhraseIndex];
+        const timer = setTimeout(() => {
+          if (!isCommentDeleting && commentPlaceholderText === currentPhrase) {
+            setTimeout(() => setIsCommentDeleting(true), 1500);
+          } else if (isCommentDeleting && commentPlaceholderText === '') {
+            setIsCommentDeleting(false);
+            
+            let nextIndex;
+            do {
+              nextIndex = Math.floor(Math.random() * phrases.length);
+            } while (nextIndex === commentPhraseIndex && phrases.length > 1);
+            
+            setCommentPhraseIndex(nextIndex);
+          } else {
+            setCommentPlaceholderText(currentPhrase.substring(0, commentPlaceholderText.length + (isCommentDeleting ? -1 : 1)));
+          }
+        }, isCommentDeleting ? 50 : 100);
+        return () => clearTimeout(timer);
+      }, [commentPlaceholderText, isCommentDeleting, commentPhraseIndex, activeModalItem]);
+
+      useEffect(() => {
+        const t1 = setTimeout(() => setSplashState('fading'), 1500);
+        const t2 = setTimeout(() => setSplashState('hidden'), 2000);
+        return () => { clearTimeout(t1); clearTimeout(t2); };
+      }, []);
+
+      const filteredLibrary = libraryData.filter(item => {
+        const matchCategory = filter === 'All' || item.type === filter;
+        const lowerQuery = searchQuery.toLowerCase();
+        
+        const matchSearch = 
+          item.title.toLowerCase().includes(lowerQuery) || 
+          item.desc.toLowerCase().includes(lowerQuery) ||
+          item.tags.some(tag => tag.toLowerCase().includes(lowerQuery)) ||
+          item.files.some(file => {
+            if (file.name.toLowerCase().includes(lowerQuery)) return true;
+            if (file.isNested && file.subFolders) {
+              return file.subFolders.some(sub => sub.name.toLowerCase().includes(lowerQuery));
+            }
+            return false;
+          });
+
+        return matchCategory && matchSearch;
+      });
+
+      const filterOptions = ['All', 'JLPT', 'JFT', 'SSW'];
+
+      return (
+        <div className="min-h-screen relative overflow-hidden">
+          
+          {splashState !== 'hidden' && (
+            <div className={`fixed inset-0 z-[9999] bg-white dark:bg-black flex flex-col items-center justify-center transition-opacity duration-500 ease-in-out ${splashState === 'fading' ? 'opacity-0' : 'opacity-100'}`}>
+              <div className="scale-110 flex flex-col items-center">
+                <HeroAnimation />
+                <h1 className="text-neutral-900 dark:text-white font-extrabold text-2xl tracking-widest uppercase animate-splash-logo" style={{animationDelay: '0.2s'}}>Nihongo Library</h1>
+              </div>
+            </div>
+          )}
+
+          {/* Background Ambient */}
+          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-neutral-300/60 dark:bg-neutral-800/30 blur-[120px] rounded-full pointer-events-none fixed transition-colors duration-500" />
+          <div className="absolute bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-neutral-200/50 dark:bg-neutral-700/20 blur-[100px] rounded-full pointer-events-none fixed transition-colors duration-500" />
+
+          {/* Navbar */}
+          <nav className="fixed w-full top-0 z-50 p-4">
+            <div className={`max-w-6xl mx-auto px-6 py-4 flex justify-between items-center ${glassCard} !rounded-full relative`}>
+              <div className="flex items-center gap-3">
+                <button onClick={() => setSelectedCategory(null)} className="font-extrabold text-xl tracking-tighter hover:text-neutral-500 dark:hover:text-neutral-300 transition-colors text-neutral-900 dark:text-white">
+                  Nihongo Library
+                </button>
+              </div>
+              <div className="flex items-center gap-2 md:gap-3">
+                <button onClick={toggleTheme} className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" title="Toggle Theme">
+                  {theme === 'dark' ? <Sun className="w-5 h-5 md:w-6 md:h-6" /> : <MoonIcon className="w-5 h-5 md:w-6 md:h-6" />}
+                </button>
+                <div className="relative">
+                  <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                    <Menu className="w-6 h-6" />
+                  </button>
+                  {isMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#121212] border border-black/10 dark:border-white/10 rounded-xl shadow-xl overflow-hidden z-[100] animate-fade-in">
+                      <button
+                        onClick={scrollToFooter}
+                        className="w-full text-left px-4 py-3 text-xs md:text-sm font-bold text-neutral-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                      >
+                        Japanese Language Community
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          {/* Routing Logic */}
+          {selectedCategory ? (
+            <CategoryDetail category={selectedCategory} onBack={() => setSelectedCategory(null)} />
+          ) : (
+            <main className="relative z-10 max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-32">
+              <ScrollReveal>
+                <div className="text-center max-w-3xl mx-auto mb-16 space-y-6 flex flex-col items-center">
+                  <div className="w-full transform scale-90 md:scale-100 -mt-4 -mb-6">
+                    <HeroAnimation />
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tighter leading-tight text-center">
+                    <span className="animate-shimmer text-transparent bg-clip-text" style={{ backgroundImage: theme === 'dark' ? 'linear-gradient(to right, #737373 20%, #ffffff 40%, #ffffff 60%, #737373 80%)' : 'linear-gradient(to right, #a3a3a3 20%, #171717 40%, #171717 60%, #a3a3a3 80%)' }}>Nihongo Library</span>
+                  </h1>
+                  <p className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
+                    Akses semua file materi pembelajaran Bahasa Jepang dari N5 sampai N1, JLPT, JFT dan SSW berbagai bidang secara gratis. Belajar kapan saja, dimana saja.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={150}>
+                <div className="flex flex-wrap justify-center gap-2 w-full mb-8 max-w-3xl mx-auto">
+                  {filterOptions.map(cat => (
+                    <button 
+                      key={cat} 
+                      onClick={() => setFilter(cat)} 
+                      className={`${glassButton} ${filter === cat ? '!bg-neutral-900 !text-white dark:!bg-white dark:!text-black' : ''}`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={175}>
+                <div className="max-w-md mx-auto mb-12">
+                  <div className="relative flex items-center w-full bg-black/5 dark:bg-white/5 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-full px-4 py-3 shadow-lg group focus-within:bg-black/10 dark:focus-within:bg-white/10 focus-within:border-black/20 dark:focus-within:border-white/30 transition-all duration-300">
+                    <Search className="w-5 h-5 text-neutral-500 dark:text-neutral-400 group-focus-within:text-neutral-900 dark:group-focus-within:text-white transition-colors shrink-0" />
+                    <input 
+                      type="text" 
+                      value={searchQuery} 
+                      onChange={(e) => setSearchQuery(e.target.value)} 
+                      placeholder={placeholderText} 
+                      className="w-full bg-transparent border-none outline-none text-neutral-900 dark:text-white text-sm md:text-base px-3 placeholder-neutral-500 font-medium" 
+                    />
+                    {searchQuery && (
+                      <button onClick={() => setSearchQuery('')} className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors shrink-0 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {filteredLibrary.length === 0 ? (
+                <ScrollReveal delay={100}>
+                  <div className="text-center py-16 px-4 border border-black/10 dark:border-white/10 rounded-2xl bg-black/5 dark:bg-white/5 backdrop-blur-md">
+                    <Database className="w-10 h-10 text-neutral-400 dark:text-neutral-600 mx-auto mb-4" />
+                    <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">Arsip Tidak Ditemukan</h3>
+                    <p className="text-neutral-500 dark:text-neutral-400 text-sm">Cobalah kata kunci lain atau periksa kategori pencarian.</p>
+                  </div>
+                </ScrollReveal>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                  {filteredLibrary.map((item, index) => (
+                    <ScrollReveal key={item.id} delay={index * 100}>
+                      <div className={`${glassCard} p-5 md:p-6 flex flex-col h-full group hover:bg-black/5 dark:hover:bg-white/10 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_-15px_rgba(255,255,255,0.15)] duration-500 cursor-pointer`}>
+                        <div className="flex justify-between items-center mb-4 gap-3">
+                          <div className="flex items-center gap-3 md:gap-4">
+                            <div className="w-12 h-12 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black flex items-center justify-center border border-black/10 dark:border-white/10 group-hover:bg-black/70 dark:group-hover:bg-black/40 group-hover:text-white transition-colors duration-300 shrink-0">
+                              <div className="w-6 h-6 [&>svg]:w-full [&>svg]:h-full">{item.icon}</div>
+                            </div>
+                            <h3 className="text-base md:text-lg font-bold text-neutral-900 dark:text-white leading-snug group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">{item.title}</h3>
+                          </div>
+                          <div className="flex flex-col items-end gap-1.5 shrink-0">
+                            {item.badge && (
+                              <span className="px-2 py-1 bg-black/5 dark:bg-white/10 text-neutral-900 dark:text-white border border-black/10 dark:border-white/20 text-[10px] font-bold rounded uppercase tracking-widest">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <p className="text-neutral-600 dark:text-neutral-400 text-xs md:text-sm leading-relaxed mb-6 line-clamp-2 flex-grow">{item.desc}</p>
+                        
+                        <div className="flex flex-col gap-4 mt-auto">
+                          <div className="flex justify-between items-center gap-2">
+                            {item.totalFiles && (
+                              <span className="text-[10px] font-bold text-neutral-800 dark:text-white uppercase tracking-widest border border-black/10 dark:border-white/5 px-2 py-1 rounded-md bg-black/5 dark:bg-black/20 shrink-0">
+                                {item.totalFiles === 'TBD' ? 'TBD' : new Intl.NumberFormat('id-ID').format(item.totalFiles)} File
+                              </span>
+                            )}
+                            {item.fileTypes && (
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {item.fileTypes.includes('pdf') && <FilePdf className="w-4 h-4 text-red-500 hover:scale-110 transition-transform" title="PDF" />}
+                                {item.fileTypes.includes('doc') && <FileDoc className="w-4 h-4 text-blue-500 hover:scale-110 transition-transform" title="Docs" />}
+                                {item.fileTypes.includes('excel') && <FileExcel className="w-4 h-4 text-green-500 hover:scale-110 transition-transform" title="Excel" />}
+                                {item.fileTypes.includes('video') && <FileVideo className="w-4 h-4 text-purple-400 hover:scale-110 transition-transform" title="MP4" />}
+                                {item.fileTypes.includes('image') && <FileImage className="w-4 h-4 text-amber-400 hover:scale-110 transition-transform" title="Image" />}
+                              </div>
+                            )}
+                          </div>
+                          
+                          <div className="border-t border-black/10 dark:border-white/10 pt-4 flex flex-col gap-2">
+                            <button 
+                              onClick={() => setSelectedCategory(item)} 
+                              className="w-full py-2.5 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-all duration-300 text-xs font-bold tracking-wide flex justify-center items-center gap-2 animate-btn-pulse hover:animate-none hover:scale-[1.02] active:scale-95"
+                            >
+                              Lihat Daftar Folder ({item.files.length}) <ArrowLeft className="w-4 h-4 rotate-180" />
+                            </button>
+                            <button 
+                              onClick={() => {
+                                setActiveModalItem(item);
+                                setCommentInput('');
+                                setReplyingTo(null);
+                                setExpandedReplies({});
+                              }} 
+                              className="w-full py-2.5 rounded-lg border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 text-xs font-bold tracking-wide flex justify-center items-center gap-2 text-neutral-700 dark:text-neutral-300"
+                            >
+                              <MessageCircle className="w-4 h-4" /> Ruang Diskusi ({comments.filter(c => c.cardId === item.id).length})
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              )}
+            </main>
+          )}
+
+          {/* Comment Modal Overlay */}
+          {activeModalItem && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6 animate-fade-in">
+              <div 
+                className="absolute inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-sm" 
+                onClick={() => { setActiveModalItem(null); setReplyingTo(null); setExpandedReplies({}); }}
+              ></div>
+              <div className="relative w-full max-w-lg bg-white/70 dark:bg-[#0a0a0a]/70 backdrop-blur-2xl rounded-2xl shadow-2xl border border-black/10 dark:border-white/10 flex flex-col max-h-[85vh] md:max-h-[75vh] overflow-hidden">
+                
+                {/* Header Modal */}
+                <div className="flex justify-between items-center p-3.5 border-b border-black/10 dark:border-white/10 bg-white/40 dark:bg-white/5 shrink-0">
+                  <h3 className="font-bold text-neutral-900 dark:text-white text-sm md:text-base flex items-center gap-2">
+                    <MessageCircle className="w-4 h-4 text-neutral-900 dark:text-white" /> Diskusi: {activeModalItem.title}
+                  </h3>
+                  <button 
+                    onClick={() => { setActiveModalItem(null); setReplyingTo(null); setExpandedReplies({}); }} 
+                    className="p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded-full transition-colors text-neutral-500 dark:text-neutral-400"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* List Komentar */}
+                <div className="flex-1 overflow-y-auto p-4 custom-scrollbar flex flex-col gap-2.5 bg-transparent">
+                  {comments.filter(c => c.cardId === activeModalItem.id && !c.parentId).length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-10 opacity-50">
+                      <MessageCircle className="w-8 h-8 mb-2 text-neutral-400" />
+                      <p className="text-[11px] text-center text-neutral-500 dark:text-neutral-400 font-medium">Belum ada diskusi. Jadilah yang pertama berkomentar!</p>
+                    </div>
+                  ) : (
+                    comments.filter(c => c.cardId === activeModalItem.id && !c.parentId).map(parentComment => {
+                      const threadReplies = comments.filter(c => c.parentId === parentComment.id).sort((a, b) => a.timestamp - b.timestamp);
+                      const isExpanded = expandedReplies[parentComment.id];
+
+                      return (
+                        <div key={parentComment.id} className="flex flex-col gap-1.5">
+                          {/* Parent Comment */}
+                          <div className="bg-white/50 dark:bg-white/5 backdrop-blur-md px-2.5 py-2 rounded-lg border border-black/5 dark:border-white/10 shadow-sm flex flex-col gap-0.5">
+                            <div className="flex justify-between items-center mb-0.5">
+                              <span className="text-[11px] font-extrabold text-neutral-900 dark:text-white flex items-center gap-1.5">
+                                <div className="w-4 h-4 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center text-[8px] uppercase shrink-0">
+                                  {parentComment.author.replace(/[^a-zA-Z]/g, '').slice(0, 1) || 'U'}
+                                </div>
+                                <span className="truncate">{parentComment.author === `User-${user?.uid?.substring(0, 5)}` ? 'Kamu' : parentComment.author}</span>
+                              </span>
+                              <span className="text-[9px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">{new Date(parentComment.timestamp).toLocaleDateString('id-ID')}</span>
+                            </div>
+                            <p className="text-[11px] text-neutral-700 dark:text-neutral-300 break-words leading-relaxed pl-[22px]">{parentComment.text}</p>
+                            <div className="flex justify-end mt-1 gap-3">
+                              {threadReplies.length > 0 && (
+                                <button 
+                                  onClick={() => toggleReplies(parentComment.id)}
+                                  className="flex items-center gap-1 text-[9px] font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors"
+                                >
+                                  <ChevronDown className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}`} /> 
+                                  {isExpanded ? 'Tutup' : `Lihat ${threadReplies.length} Balasan`}
+                                </button>
+                              )}
+                              <button 
+                                onClick={() => setReplyingTo(parentComment)} 
+                                className="flex items-center gap-1 text-[9px] font-bold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                              >
+                                <ReplyIcon className="w-3 h-3" /> Balas
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Nested Replies */}
+                          {isExpanded && threadReplies.length > 0 && (
+                            <div className="flex flex-col gap-1.5 ml-4 pl-2 border-l-2 border-black/10 dark:border-white/10 animate-fade-in">
+                              {threadReplies.map(reply => (
+                                <div key={reply.id} className="bg-black/5 dark:bg-white/5 backdrop-blur-md px-2 py-1.5 rounded-lg border border-black/5 dark:border-white/5 flex flex-col gap-0.5">
+                                  <div className="flex justify-between items-center mb-0.5">
+                                    <span className="text-[10px] font-extrabold text-neutral-900 dark:text-white flex items-center gap-1.5">
+                                      <div className="w-3 h-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center text-[7px] uppercase shrink-0">
+                                        {reply.author.replace(/[^a-zA-Z]/g, '').slice(0, 1) || 'U'}
+                                      </div>
+                                      <span className="truncate">{reply.author === `User-${user?.uid?.substring(0, 5)}` ? 'Kamu' : reply.author}</span>
+                                    </span>
+                                    <span className="text-[8px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">{new Date(reply.timestamp).toLocaleDateString('id-ID')}</span>
+                                  </div>
+                                  <p className="text-[11px] text-neutral-700 dark:text-neutral-300 break-words leading-relaxed pl-[18px]">
+                                    <span className="text-indigo-600 dark:text-indigo-400 font-bold mr-1">@{reply.replyTarget}</span>
+                                    {reply.text}
+                                  </p>
+                                  <div className="flex justify-end mt-1">
+                                    <button 
+                                      onClick={() => setReplyingTo({ ...reply, parentId: parentComment.id })} 
+                                      className="flex items-center gap-1 text-[9px] font-bold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                                    >
+                                      <ReplyIcon className="w-2.5 h-2.5" /> Balas
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+
+                {/* Input Area */}
+                <div className="p-3 border-t border-black/10 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md flex flex-col gap-2 shrink-0">
+                  {commentError && (
+                    <div className="text-[10px] text-red-500 font-bold bg-red-500/10 px-3 py-1.5 rounded-lg border border-red-500/20 animate-fade-in w-fit">
+                      {commentError}
+                    </div>
+                  )}
+                  
+                  {replyingTo && (
+                    <div className="flex justify-between items-center bg-black/5 dark:bg-white/5 rounded-xl px-3 py-2 border border-black/10 dark:border-white/10 animate-fade-in mb-1">
+                      <span className="text-[10px] text-neutral-600 dark:text-neutral-400 truncate pr-4">
+                        Membalas <strong className="text-neutral-900 dark:text-white">@{replyingTo.author}</strong>: {replyingTo.text}
+                      </span>
+                      <button onClick={() => setReplyingTo(null)} className="text-neutral-500 hover:text-neutral-900 dark:hover:text-white shrink-0 bg-black/5 dark:bg-white/10 rounded-full p-1">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  )}
+
+                  {user ? (
+                    <div className="flex flex-col gap-2">
+                      {/* Name & Anonymous Toggle Row */}
+                      <div className="flex items-center gap-3">
+                        <input 
+                          type="text" 
+                          value={isAnonymous ? 'Anonim' : authorName}
+                          onChange={(e) => setAuthorName(e.target.value)}
+                          disabled={isAnonymous}
+                          placeholder="Nama kamu..."
+                          maxLength={15}
+                          className="w-1/2 bg-white/50 dark:bg-black/40 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-lg px-3 py-1.5 text-[10px] outline-none text-neutral-900 dark:text-white focus:border-neutral-400 dark:focus:border-white/30 transition-colors shadow-inner disabled:opacity-50"
+                        />
+                        <label className="flex items-center gap-1.5 cursor-pointer group">
+                          <div className={`w-8 h-4 rounded-full transition-colors relative ${isAnonymous ? 'bg-neutral-900 dark:bg-white' : 'bg-black/20 dark:bg-white/20'}`}>
+                            <div className={`absolute top-0.5 bottom-0.5 w-3 bg-white dark:bg-black rounded-full transition-all duration-300 ${isAnonymous ? 'left-[18px]' : 'left-0.5'}`}></div>
+                          </div>
+                          <input 
+                            type="checkbox" 
+                            checked={isAnonymous} 
+                            onChange={() => setIsAnonymous(!isAnonymous)} 
+                            className="sr-only" 
+                          />
+                          <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">Kirim Anonim</span>
+                        </label>
+                      </div>
+
+                      {/* Main Input Row */}
+                      <div className="flex gap-2 relative">
+                        <input 
+                          type="text" 
+                          value={commentInput}
+                          onChange={(e) => setCommentInput(e.target.value)}
+                          placeholder={commentPlaceholderText || 'Ketik sesuatu...'} 
+                          className="w-full bg-white/50 dark:bg-black/40 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-xl pl-4 pr-10 py-2.5 text-[11px] outline-none text-neutral-900 dark:text-white focus:border-neutral-400 dark:focus:border-white/30 transition-colors shadow-inner" 
+                          onKeyDown={(e) => { if (e.key === 'Enter') handlePostComment(activeModalItem.id); }} 
+                        />
+                        <button 
+                          onClick={() => handlePostComment(activeModalItem.id)} 
+                          disabled={!commentInput.trim()}
+                          className="absolute right-1 top-1 bottom-1 px-2.5 bg-neutral-900 text-white dark:bg-white dark:text-black rounded-lg flex items-center justify-center hover:opacity-80 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[10px] text-center text-neutral-900 dark:text-white font-bold bg-black/5 dark:bg-white/5 py-2.5 rounded-lg border border-black/10 dark:border-white/10 backdrop-blur-md">Menghubungkan ke server...</p>
+                  )}
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* Global Footer */}
+          <footer id="global-footer" className="relative z-10 w-full py-10 mt-auto border-t border-black/10 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md">
+            <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4 text-center">
+              <div className="space-y-1.5">
+                <p className="text-neutral-900 dark:text-white font-bold text-sm tracking-wide">
+                  &copy; {new Date().getFullYear()} Nihongo Library
+                </p>
+                <p className="text-neutral-500 dark:text-neutral-400 text-xs font-medium">
+                  Dibangun Oleh Japanese Language Community Team
+                </p>
+              </div>
+              <a 
+                href="#" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="mt-2 px-8 py-3 bg-neutral-900 text-white dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all duration-300 rounded-full text-xs font-bold tracking-wide shadow-lg animate-btn-pulse hover:animate-none hover:scale-[1.02] active:scale-95 inline-block text-center"
+              >
+                Kunjungi Japanese Language Community
+              </a>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
